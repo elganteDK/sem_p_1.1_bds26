@@ -7,7 +7,7 @@ It implements an end-to-end, reproducible pipeline:
 1. **Web crawling & scraping** (`ai_web_crawler/`) — Scrapy + Playwright fallback obeying `robots.txt`.
 2. **Bilingual NLP preprocessing** (`ai_nlp/`, `ai_web_crawler/process_run2.py`) — extracts offering-page prose (`home`, `solution`, `service`), detects Danish (`da`) vs. English (`en`), deduplicates, and flags AI keywords.
 3. **Stage-1 ML classification** (independent TF-IDF and `BAAI/bge-m3` baselines; BGE-M3 uses fixed Platt-calibrated Logistic Regression `bge_m3__logreg_v3.joblib`).
-4. **Stage-2 LLM verification (optional, pluggable)** (`pipeline/run_verifier.py`) — checks flagged firms' top paragraphs against [codebook_v1.0.md](codebook_v1.0.md) using **Gemini** or local **Gemma 4** (via Ollama).
+4. **Stage-2 LLM verification (optional, pluggable)** (`pipeline/run_verifier.py`) — checks flagged firms' top paragraphs against codebook_v1.0.md using **Gemini** or local **Gemma 4** (via Ollama).
 5. **Spatial & Location Quotient (LQ) analysis** (`ai_spatial/`) — maps firms to Denmark's 98 municipalities via GeoNames DK and benchmarks against Statistics Denmark `GF12` (2024, `414,663` active enterprises).
 6. **Reproducible audit & notebooks** (`pipeline/score_audit.py`, `notebooks/run2_*.ipynb`).
 
@@ -63,7 +63,7 @@ Writes isolated outputs to `outputs/run2_repro/` using the frozen `v1` municipal
 
 ### 2. Run a New Seed Dataset (Run 3)
 
-Uses the **existing** crawler, NLP processor (`process_run2`), and **fixed** Run 2 classifier (`bge_m3__logreg_v3.joblib`, SHA-256 pinned, `retrain: false`):
+Uses the **existing** crawler, NLP processor (`process_run2`), and Run 2 classifier (`bge_m3__logreg_v3.joblib`, SHA-256 pinned, `retrain: false`):
 
 ```powershell
 copy configs\run3_template.yaml configs\run3.yaml
@@ -129,50 +129,6 @@ To execute isolated copies into `outputs/<run_id>/notebooks/` without overwritin
 
 You may pass `--notebook` multiple times to execute selected notebooks. Executed copies inherit `PIPELINE_RUN_DIR`, so figures and tables read from the selected run instead of mutating historical Run 2 artefacts.
 
-### 5. Run Tests
-
-```powershell
-# Complete test suite
-.\semp1.1_venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
-
-# Focused automation guardrails
-.\semp1.1_venv\Scripts\python.exe -m unittest tests.test_pipeline_automation -v
-```
-
----
-
-## Generated Run Contract
-
-Each run is isolated below `outputs/<run_id>/`:
-
-```text
-metadata.json
-run.log
-stage_status.json
-corpus/                         # from_seed: corpus summary and paragraph pool
-bge_raw/                        # from_seed: fixed-model paragraph and firm predictions
-tfidf_raw/                      # from_seed: TF-IDF paragraph and firm predictions
-predictions/                    # normalized BGE firm tables consumed by Stage 2
-spatial_tfidf/                  # TF-IDF baseline municipality LQ
-spatial_bge/                    # BGE baseline municipality LQ
-audit/
-  bge_flagged_sample.csv
-  bge_negative_sample.csv
-  model_comparison_sample.csv
-verifiers/<verifier_id>/
-  verify_responses.jsonl        # live-mode resumable checkpoint, when applicable
-  verified_firms.csv
-  verifier_metadata.json
-  verifier_status.json
-  audit/
-  spatial_verified/
-notebooks/                      # executed copies of source notebooks
-comparison/                     # optional cross-run report
-```
-
-Stage 2 refuses to consume the Stage 1 handoff unless `bge_score` is marked completed and all recorded output SHA-256 checksums match.
-
----
 
 ## Project Structure
 
@@ -202,8 +158,6 @@ ai_modeling/                           # Training, evaluation, Gemini verificati
 ai_spatial/                            # GeoNames DK mapping, StatBank GF12 LQ, spatial autocorrelation
 notebooks/                             # Run 2 analysis notebooks (6 notebooks, separated by concern)
 scripts/                               # Colab scripts (BGE-M3, Gemma 4 Ollama) & notebook generator
-reports/final_results.md               # Full Run 2 benchmark, spatial LQ, and autocorrelation findings
-methodology.md                         # Full methodology documentation
 codebook_v1.0.md                       # Coding rules (1A-1C positive, 0A-0E negative)
 docs/notes/automation.md               # Two-pipeline automation design specification
 data/                                  # Local datasets & historical artefacts (git-ignored)
