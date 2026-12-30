@@ -1,4 +1,5 @@
-# Identifying and Mapping AI-Marketing Firms in Denmark
+# Mapping the geographical distribution of AI-related businesses in Denmark.
+A website-based text analysis and classification approach
 
 This project investigates whether **company website text** can reveal where Denmark's AI-marketing firms are located—and to what extent AI activity extends beyond the major urban centres.
 
