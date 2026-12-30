@@ -1,0 +1,134 @@
+{
+  "created_at_utc": "2026-12-25T18:12:59.573225Z",
+  "run_id": "run2_repro",
+  "verifier_id": "gemma4_historical",
+  "spatial_layer": "llm_verified",
+  "provider": "ollama",
+  "model": "gemma4:e4b",
+  "classification_version": "v1",
+  "statbank_table": "GF12 (2024, TOT Industry total)",
+  "statbank_total_enterprises_dk": 414663,
+  "ai_firms_verified_ge1": 308,
+  "ai_firms_verified_ge2": 216,
+  "bge_false_positives_rejected": 127,
+  "urban_lq_ge1": 2.025,
+  "peripheral_lq_ge1": 0.413,
+  "urban_lq_ge2": 2.086,
+  "peripheral_lq_ge2": 0.378,
+  "top_5_ge1": [
+    {
+      "kommune_code": "101",
+      "kommune_name": "Copenhagen",
+      "ai_firms_verified_ge1": 125,
+      "lq_verified_ge1": 3.1815
+    },
+    {
+      "kommune_code": "751",
+      "kommune_name": "Aarhus",
+      "ai_firms_verified_ge1": 39,
+      "lq_verified_ge1": 2.1243
+    },
+    {
+      "kommune_code": "461",
+      "kommune_name": "Odense",
+      "ai_firms_verified_ge1": 12,
+      "lq_verified_ge1": 1.3834
+    },
+    {
+      "kommune_code": "851",
+      "kommune_name": "Aalborg",
+      "ai_firms_verified_ge1": 12,
+      "lq_verified_ge1": 1.1876
+    },
+    {
+      "kommune_code": "151",
+      "kommune_name": "Ballerup",
+      "ai_firms_verified_ge1": 10,
+      "lq_verified_ge1": 4.6392
+    }
+  ],
+  "dst_typology_sensitivity_ge1": {
+    "classification_version": "dst_kommunegrupper_v1_2018",
+    "classification_sha256": "8a7883f87f89cc257ea186698d39a8e0cc19c7c6211325a037a1e19ad73d088d",
+    "metro_urban_municipalities": 27,
+    "non_metro_peripheral_municipalities": 71,
+    "metro_urban_ai_firms": 260,
+    "metro_urban_dst_enterprises": 176509,
+    "metro_urban_lq": 1.983,
+    "non_metro_peripheral_ai_firms": 48,
+    "non_metro_peripheral_dst_enterprises": 238154,
+    "non_metro_peripheral_lq": 0.271,
+    "groups": [
+      {
+        "dst_group_key": "hovedstadskommuner",
+        "dst_group_label": "1. Hovedstadskommuner (Capital Metro)",
+        "binary_tier_dst": "urban",
+        "municipalities_total": 24,
+        "municipalities_sampled": 24,
+        "firms_in_sample": 528,
+        "ai_firms": 197,
+        "within_sample_ai_share_pct": 37.31,
+        "ai_share_of_dk_pct": 63.96,
+        "total_enterprises_dst_2024": 126510,
+        "dst_enterprise_share_pct": 30.51,
+        "lq_gf12": 2.096
+      },
+      {
+        "dst_group_key": "storbykommuner",
+        "dst_group_label": "2. Storbykommuner (Major Cities)",
+        "binary_tier_dst": "urban",
+        "municipalities_total": 3,
+        "municipalities_sampled": 3,
+        "firms_in_sample": 223,
+        "ai_firms": 63,
+        "within_sample_ai_share_pct": 28.25,
+        "ai_share_of_dk_pct": 20.45,
+        "total_enterprises_dst_2024": 49999,
+        "dst_enterprise_share_pct": 12.06,
+        "lq_gf12": 1.696
+      },
+      {
+        "dst_group_key": "provinsbykommuner",
+        "dst_group_label": "3. Provinsbykommuner (Provincial Cities)",
+        "binary_tier_dst": "peripheral",
+        "municipalities_total": 16,
+        "municipalities_sampled": 16,
+        "firms_in_sample": 169,
+        "ai_firms": 31,
+        "within_sample_ai_share_pct": 18.34,
+        "ai_share_of_dk_pct": 10.06,
+        "total_enterprises_dst_2024": 92179,
+        "dst_enterprise_share_pct": 22.23,
+        "lq_gf12": 0.453
+      },
+      {
+        "dst_group_key": "oplandskommuner",
+        "dst_group_label": "4. Oplandskommuner (Commuter Belt)",
+        "binary_tier_dst": "peripheral",
+        "municipalities_total": 24,
+        "municipalities_sampled": 24,
+        "firms_in_sample": 111,
+        "ai_firms": 14,
+        "within_sample_ai_share_pct": 12.61,
+        "ai_share_of_dk_pct": 4.55,
+        "total_enterprises_dst_2024": 67897,
+        "dst_enterprise_share_pct": 16.37,
+        "lq_gf12": 0.278
+      },
+      {
+        "dst_group_key": "landkommuner",
+        "dst_group_label": "5. Landkommuner (Rural & Island)",
+        "binary_tier_dst": "peripheral",
+        "municipalities_total": 31,
+        "municipalities_sampled": 23,
+        "firms_in_sample": 75,
+        "ai_firms": 3,
+        "within_sample_ai_share_pct": 4.0,
+        "ai_share_of_dk_pct": 0.97,
+        "total_enterprises_dst_2024": 78078,
+        "dst_enterprise_share_pct": 18.83,
+        "lq_gf12": 0.052
+      }
+    ]
+  }
+}

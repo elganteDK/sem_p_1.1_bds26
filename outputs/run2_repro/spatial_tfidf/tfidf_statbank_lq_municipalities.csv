@@ -1,0 +1,99 @@
+﻿kommune_code,kommune_name,location_tier,dst_kommune_group,location_tier_dst,firms_in_sample,ai_firms_tfidf_ge1,ai_firms_tfidf_logreg_v3_ge1,total_enterprises_dst_2024,lq_tfidf_ge1,lq_tfidf_logreg_v3_ge1,small_count_flag
+101,Copenhagen,urban,1. Hovedstadskommuner (Capital Metro),urban,265,147,144,52896,2.9854,2.9629,0
+751,Aarhus,urban,2. Storbykommuner (Major Cities),urban,122,50,51,24717,2.1731,2.2457,0
+461,Odense,urban,2. Storbykommuner (Major Cities),urban,52,18,18,11678,1.6558,1.6775,0
+851,Aalborg,urban,2. Storbykommuner (Major Cities),urban,49,18,17,13604,1.4214,1.36,0
+151,Ballerup,urban,1. Hovedstadskommuner (Capital Metro),urban,26,14,14,2902,5.1825,5.2505,0
+223,Hørsholm,peripheral,1. Hovedstadskommuner (Capital Metro),urban,22,10,10,2774,3.8726,3.9234,0
+157,Gentofte,urban,1. Hovedstadskommuner (Capital Metro),urban,34,10,10,9270,1.1589,1.1741,0
+163,Herlev,peripheral,1. Hovedstadskommuner (Capital Metro),urban,23,9,9,2199,4.3967,4.4544,0
+230,Rudersdal,peripheral,1. Hovedstadskommuner (Capital Metro),urban,28,9,9,5976,1.6179,1.6391,0
+147,Frederiksberg,urban,1. Hovedstadskommuner (Capital Metro),urban,20,9,9,7966,1.2137,1.2296,0
+159,Gladsaxe,urban,1. Hovedstadskommuner (Capital Metro),urban,20,7,6,4215,1.7841,1.5493,0
+173,Lyngby-Taarbæk,urban,1. Hovedstadskommuner (Capital Metro),urban,22,7,7,4757,1.5808,1.6015,0
+746,Skanderborg,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,19,7,7,4813,1.5624,1.5829,0
+630,Vejle,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,19,7,8,8819,0.8527,0.9873,0
+621,Kolding,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,18,6,6,6932,0.9298,0.942,0
+657,Herning,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,19,6,6,7081,0.9103,0.9222,0
+161,Glostrup,peripheral,1. Hovedstadskommuner (Capital Metro),urban,11,4,4,1499,2.8666,2.9042,0
+265,Roskilde,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,13,4,4,6668,0.6444,0.6529,0
+201,Allerød,peripheral,1. Hovedstadskommuner (Capital Metro),urban,10,3,3,2011,1.6026,1.6236,0
+740,Silkeborg,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,15,3,4,7157,0.4503,0.6083,0
+153,Brøndby,peripheral,1. Hovedstadskommuner (Capital Metro),urban,8,2,2,2341,0.9178,0.9298,1
+607,Fredericia,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,8,2,2,2988,0.719,0.7285,1
+167,Hvidovre,urban,1. Hovedstadskommuner (Capital Metro),urban,5,2,2,3189,0.6737,0.6826,1
+573,Varde,peripheral,5. Landkommuner (Rural & Island),peripheral,3,2,2,3766,0.5705,0.578,1
+219,Hillerød,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,9,2,2,3849,0.5582,0.5655,1
+316,Holbæk,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,3,2,1,5066,0.4241,0.2148,1
+615,Horsens,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,15,2,2,5970,0.3599,0.3646,1
+791,Viborg,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,7,2,2,6753,0.3182,0.3223,1
+187,Vallensbæk,urban,1. Hovedstadskommuner (Capital Metro),urban,2,1,0,840,1.2789,0.0,1
+727,Odder,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,3,1,1,1625,0.6611,0.6698,1
+360,Lolland,peripheral,5. Landkommuner (Rural & Island),peripheral,4,1,0,2121,0.5065,0.0,1
+165,Albertslund,peripheral,1. Hovedstadskommuner (Capital Metro),urban,5,1,1,2126,0.5053,0.5119,1
+480,Nordfyns,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,4,1,1,2153,0.499,0.5055,1
+329,Ringsted,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,5,1,1,2272,0.4728,0.479,1
+306,Odsherred,peripheral,5. Landkommuner (Rural & Island),peripheral,3,1,0,2288,0.4695,0.0,1
+185,Tårnby,urban,1. Hovedstadskommuner (Capital Metro),urban,5,1,1,2368,0.4537,0.4596,1
+320,Faxe,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,3,1,1,2575,0.4172,0.4227,1
+240,Egedal,peripheral,1. Hovedstadskommuner (Capital Metro),urban,2,1,1,2682,0.4005,0.4058,1
+420,Assens,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,7,1,1,2682,0.4005,0.4058,1
+190,Furesø,peripheral,1. Hovedstadskommuner (Capital Metro),urban,6,1,1,2862,0.3754,0.3803,1
+250,Frederikssund,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,5,1,1,2965,0.3623,0.3671,1
+210,Fredensborg,urban,4. Oplandskommuner (Commuter Belt),peripheral,14,1,2,3042,0.3531,0.7156,1
+846,Mariagerfjord,peripheral,5. Landkommuner (Rural & Island),peripheral,3,1,1,3370,0.3188,0.323,1
+169,Høje-Taastrup,urban,1. Hovedstadskommuner (Capital Metro),urban,3,1,1,3421,0.314,0.3181,1
+787,Thisted,peripheral,5. Landkommuner (Rural & Island),peripheral,3,1,1,3541,0.3034,0.3074,1
+760,Ringkøbing-Skjern,peripheral,5. Landkommuner (Rural & Island),peripheral,7,1,1,4122,0.2606,0.264,1
+259,Køge,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,4,1,1,4491,0.2392,0.2423,1
+330,Slagelse,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,8,1,1,4607,0.2332,0.2362,1
+730,Randers,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,9,1,1,6118,0.1756,0.1779,1
+561,Esbjerg,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,9,1,1,7196,0.1493,0.1512,1
+155,Dragør,peripheral,1. Hovedstadskommuner (Capital Metro),urban,2,0,0,1213,0.0,0.0,0
+175,Rødovre,urban,1. Hovedstadskommuner (Capital Metro),urban,1,0,0,2512,0.0,0.0,0
+183,Ishøj,peripheral,1. Hovedstadskommuner (Capital Metro),urban,1,0,0,1233,0.0,0.0,0
+217,Helsingør,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,2,0,0,4904,0.0,0.0,0
+253,Greve,urban,1. Hovedstadskommuner (Capital Metro),urban,5,0,0,3542,0.0,0.0,0
+260,Halsnæs,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,1,0,0,1917,0.0,0.0,0
+269,Solrød,peripheral,1. Hovedstadskommuner (Capital Metro),urban,2,0,0,1716,0.0,0.0,0
+270,Gribskov,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,3,0,0,3513,0.0,0.0,0
+326,Kalundborg,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,2628,0.0,0.0,0
+336,Stevns,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,1,0,0,1686,0.0,0.0,0
+340,Sorø,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,4,0,0,2027,0.0,0.0,0
+350,Lejre,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,1,0,0,2154,0.0,0.0,0
+370,Næstved,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,9,0,0,4910,0.0,0.0,0
+376,Guldborgsund,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,3552,0.0,0.0,0
+390,Vordingborg,peripheral,5. Landkommuner (Rural & Island),peripheral,2,0,0,2884,0.0,0.0,0
+400,Bornholm,peripheral,5. Landkommuner (Rural & Island),peripheral,1,0,0,2461,0.0,0.0,0
+410,Middelfart,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,4,0,0,3020,0.0,0.0,0
+430,Faaborg-Midtfyn,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,6,0,0,3586,0.0,0.0,0
+440,Kerteminde,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,1,0,0,1493,0.0,0.0,0
+450,Nyborg,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,1,0,0,1676,0.0,0.0,0
+479,Svendborg,peripheral,5. Landkommuner (Rural & Island),peripheral,5,0,0,3956,0.0,0.0,0
+482,Langeland,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,805,0.0,0.0,0
+492,Ærø,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,513,0.0,0.0,0
+510,Haderslev,peripheral,5. Landkommuner (Rural & Island),peripheral,3,0,0,3387,0.0,0.0,0
+530,Billund,peripheral,5. Landkommuner (Rural & Island),peripheral,6,0,0,1892,0.0,0.0,0
+540,Sønderborg,peripheral,5. Landkommuner (Rural & Island),peripheral,10,0,0,3727,0.0,0.0,0
+550,Tønder,peripheral,5. Landkommuner (Rural & Island),peripheral,2,0,0,2706,0.0,0.0,0
+563,Fanø,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,259,0.0,0.0,0
+575,Vejen,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,3,0,0,3044,0.0,0.0,0
+580,Aabenraa,peripheral,5. Landkommuner (Rural & Island),peripheral,1,0,0,3859,0.0,0.0,0
+661,Holstebro,peripheral,3. Provinsbykommuner (Provincial Cities),peripheral,5,0,0,3736,0.0,0.0,0
+665,Lemvig,peripheral,5. Landkommuner (Rural & Island),peripheral,2,0,0,1520,0.0,0.0,0
+671,Struer,peripheral,5. Landkommuner (Rural & Island),peripheral,3,0,0,1297,0.0,0.0,0
+706,Syddjurs,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,5,0,0,3340,0.0,0.0,0
+707,Norddjurs,peripheral,5. Landkommuner (Rural & Island),peripheral,3,0,0,2510,0.0,0.0,0
+710,Favrskov,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,5,0,0,3509,0.0,0.0,0
+741,Samsø,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,402,0.0,0.0,0
+756,Ikast-Brande,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,5,0,0,3267,0.0,0.0,0
+766,Hedensted,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,4,0,0,4061,0.0,0.0,0
+773,Morsø,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,1457,0.0,0.0,0
+779,Skive,peripheral,5. Landkommuner (Rural & Island),peripheral,3,0,0,3188,0.0,0.0,0
+810,Brønderslev,peripheral,5. Landkommuner (Rural & Island),peripheral,2,0,0,2306,0.0,0.0,0
+813,Frederikshavn,peripheral,5. Landkommuner (Rural & Island),peripheral,6,0,0,3659,0.0,0.0,0
+820,Vesthimmerlands,peripheral,5. Landkommuner (Rural & Island),peripheral,1,0,0,2537,0.0,0.0,0
+825,Læsø,peripheral,5. Landkommuner (Rural & Island),peripheral,0,0,0,201,0.0,0.0,0
+840,Rebild,peripheral,4. Oplandskommuner (Commuter Belt),peripheral,4,0,0,2411,0.0,0.0,0
+849,Jammerbugt,peripheral,5. Landkommuner (Rural & Island),peripheral,1,0,0,2796,0.0,0.0,0
+860,Hjørring,peripheral,5. Landkommuner (Rural & Island),peripheral,1,0,0,4368,0.0,0.0,0

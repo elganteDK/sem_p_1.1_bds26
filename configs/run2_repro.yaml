@@ -1,0 +1,80 @@
+# Reproduction config for Run 2 (Phase 1 & Phase 2).
+# Treats ALL existing Run 2 artefacts under data/processed/ as READ-ONLY references
+# and writes all new outputs cleanly into outputs/run2_repro/.
+
+run_id: "run2_repro"
+mode: "repro_from_stage1"
+output_root: "outputs/run2_repro"
+random_seed: 42
+
+inputs:
+  # Immutable historical Stage 1 artefacts (read-only)
+  seed_csv: "data/processed/run2_seed.csv"
+  corpus_summary_json: "data/processed/run2_corpus_v1/run2_corpus_summary.json"
+  paragraph_pool_jsonl: "data/processed/run2_corpus_v1/paragraph_pool_unlabeled.jsonl"
+  company_corpus_json: "data/processed/run2_corpus_v1/company_corpus.json"
+  stage1_company_csv: "data/processed/run2_gemini_v1/run2_verified_firms.csv"
+  stage1_bge_summary_json: "data/processed/run2_bge_m3_v3/bge_m3_v3_summary.json"
+  codebook_md: "codebook_v1.0.md"
+
+model:
+  name: "bge_m3__logreg_v3"
+  embedding_model: "BAAI/bge-m3"
+  artifact: "data/processed/run2_bge_m3_v3/bge_m3__logreg_v3.joblib"
+  expected_sha256: "353ca64ebe6dc4bc3bd32f0b6756dce87f12f37ae6ec6c19641d5294344f1836"
+  bge_threshold: 0.404352
+  retrain: false
+  # Retrained v3 TF-IDF models (replaces legacy Run 1 pilot-03 TF-IDF without touching data/processed/run2_tfidf_v1)
+  tfidf_rf_v3_artifact: "data/processed/models_tfidf_v3/artifacts/tfidf__rf_v3.joblib"
+  tfidf_rf_v3_threshold: 0.176246
+  tfidf_logreg_v3_artifact: "data/processed/models_tfidf_v3/artifacts/tfidf__logreg_v3.joblib"
+  tfidf_logreg_v3_threshold: 0.210198
+
+spatial:
+  classification_yaml: "configs/spatial_classification_v1.yaml"
+  sensitivity_classification_yaml: "configs/spatial_classification_dst_v1.yaml"
+  geonames_zip: "data/external/geonames_dk.zip"
+  gf12_csv: "data/external/statbank_GF12_enterprises_2024_coded.csv"
+  gf12_year: 2024
+  geojson_path: "data/external/github_post_kom.json"
+  island_links_csv: "data/external/island_links.csv"
+  primary_classifier: "bge_ge1"
+  autocorrelation_permutations: 99999
+  autocorrelation_sensitivity_permutations: 9999
+
+audit:
+  bge_flagged_sample_size: 40
+  bge_negative_sample_size: 40
+  confirmed_sample_size: 30
+  rejected_sample_size: 30
+  borderline_sample_size: 30
+  model_comparison_sample_size: 40
+  historical_disagreements_csv: "data/processed/run2_gemma4_v1/disagreements_gemini_vs_gemma4_ge1.csv"
+
+verifiers:
+  gemini_historical:
+    provider: "gemini"
+    model: "gemini-3.5-flash-lite (historical; test benchmark used gemini-2.5-flash)"
+    stop_after_confirmed: 2
+    max_per_firm: 5
+    historical_verified_csv: "data/processed/run2_gemini_v1/run2_verified_firms.csv"
+    historical_verify_jsonl: "data/processed/run2_gemini_v1/run2_firm_verify_gemini.jsonl"
+    historical_summary_json: "data/processed/run2_gemini_v1/run2_verified_summary.json"
+    confirmed_col: "gemini_confirmed_paras"
+    checked_col: "gemini_checked_paras"
+    ge1_col: "llm_verified_ai_ge1"
+    ge2_col: "llm_verified_ai_ge2"
+
+  gemma4_historical:
+    provider: "ollama"
+    model: "gemma4:e4b"
+    think: false
+    stop_after_confirmed: 2
+    max_per_firm: 5
+    historical_verified_csv: "data/processed/run2_gemma4_v1/run2_verified_firms_gemma4.csv"
+    historical_verify_jsonl: "data/processed/run2_gemma4_v1/run2_firm_verify_gemma4.jsonl"
+    historical_summary_json: "data/processed/run2_gemma4_v1/run2_verified_summary_gemma4.json"
+    confirmed_col: "gemma_confirmed_paras"
+    checked_col: "gemma_checked_paras"
+    ge1_col: "llm_verified_ai_ge1"
+    ge2_col: "llm_verified_ai_ge2"
