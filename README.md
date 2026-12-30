@@ -9,10 +9,30 @@ It implements an end-to-end, reproducible pipeline:
 
 1. **Web crawling & scraping** (`ai_web_crawler/`) — Scrapy + Playwright fallback obeying `robots.txt`.
 2. **Bilingual NLP preprocessing** (`ai_nlp/`, `ai_web_crawler/process_run2.py`) — extracts offering-page prose (`home`, `solution`, `service`), detects Danish (`da`) vs. English (`en`), deduplicates, and flags AI keywords.
-3. **Stage-1 ML classification** (independent TF-IDF and `BAAI/bge-m3` baselines; BGE-M3 uses fixed Platt-calibrated Logistic Regression `bge_m3__logreg_v3.joblib`).
+3. **Stage-1 ML classification** (independent TF-IDF and `BAAI/bge-m3` baselines; BGE-M3 uses fixed Logistic Regression `bge_m3__logreg_v3.joblib`).
 4. **Stage-2 LLM verification (optional, pluggable)** (`pipeline/run_verifier.py`) — checks flagged firms' top paragraphs against codebook_v1.0.md using **Gemini** or local **Gemma 4** (via Ollama).
 5. **Spatial & Location Quotient (LQ) analysis** (`ai_spatial/`) — maps firms to Denmark's 98 municipalities via GeoNames DK and benchmarks against Statistics Denmark `GF12` (2024, `414,663` active enterprises).
 6. **Reproducible audit & notebooks** (`pipeline/score_audit.py`, `notebooks/run2_*.ipynb`).
+
+---
+
+## Data Sources & Expected Inputs
+
+Raw scraped HTML, large corpora, `data/` and trained `.joblib` model binaries are excluded from the code submission. To run the full pipeline on a new dataset (**Run 3**), place the following inputs under `data/`:
+
+| File Path | Source | Purpose |
+| :--- | :--- | :--- |
+| `data/processed/run3_seed.csv` | Danish Central Business Register (CVR / Virk) export | Seed list of companies to crawl. Required UTF-8 columns: `CVR-nummer,Navn,Website,Postnr.,By,Hovedbranche` (see `tests/fixtures/smoke_seed.csv` for an example). |
+| `data/external/geonames_dk.zip` | [GeoNames Denmark Postal Codes](https://download.geonames.org/export/zip/) (`DK.zip`) | Maps 4-digit Danish postal codes (`Postnr.`) to the 98 municipalities. |
+| `data/external/statbank_GF12_enterprises_2024_coded.csv` | [Statistics Denmark StatBank `GF12`](https://www.statbank.dk/GF12) (2024, `TOT` Industry total) | Official active enterprise counts per municipality (`414,663` total DK enterprises) used as the Location Quotient (LQ) denominator. |
+| `data/external/github_post_kom.json` | Danish municipality boundary GeoJSON (98 municipalities) | Polygon geometry for choropleths, spatial weights, Moran's I, and LISA. |
+| `data/external/island_links.csv` | Curated ferry/bridge contiguity links | Connects island municipalities for spatial weights (`islands` spec). |
+| `data/processed/run2_bge_m3_v3/bge_m3__logreg_v3.joblib` | Trained Stage-1 model (produced by `scripts/run_bge_m3_colab.py`) | Fixed Platt-calibrated BGE-M3 Logistic Regression classifier (`retrain: false`). |
+| `data/processed/models_tfidf_v3/artifacts/tfidf__*_v3.joblib` | Trained TF-IDF `v3` baselines (produced by `ai_modeling/retrain_tfidf_v3.py`) | Fixed TF-IDF Random Forest & Logistic Regression baselines. |
+
+Municipality urban/peripheral tiers are version-controlled directly in `configs/spatial_classification_v1.yaml` (16 urban / 82 peripheral) and `configs/spatial_classification_dst_v1.yaml` (official Statistics Denmark 5-tier *Kommunegrupper*).
+
+---
 
 ## Installation
 
@@ -26,15 +46,15 @@ python -m venv semp1.1_venv
 # 2. Install Python dependencies
 pip install -r requirements.txt
 
-# 3. Install Playwright Chromium browser (only needed for crawling)
+# 3. Install Playwright Chromium browser (needed for crawling JS-rendered websites)
 playwright install chromium
 
-# 4. (Optional) Configure Gemini API key for live Stage-2 verification
+# 4. (Optional) Configure Gemini API key for live Stage-2 LLM verification
 copy .env.example .env
 # Edit .env and set GEMINI_API_KEY
 ```
 
-For local open-weights verification with **Gemma 4**, install [Ollama](https://ollama.com/) and pull the model:
+For local open-weights Stage-2 verification with **Gemma 4**, install [Ollama](https://ollama.com/) and pull the model:
 
 ```powershell
 ollama pull gemma4:e4b
@@ -42,96 +62,82 @@ ollama pull gemma4:e4b
 
 ---
 
-## How to Run
+## How to Run on a New Dataset (Run 3)
 
-### 1. Reproduce Historical Run 2 (Zero API Cost)
+Run 3 reuses the existing crawler, bilingual NLP processor (`process_run2`), and fixed Run 2 Stage-1 classifiers (`retrain: false`, SHA-256 pinned) so results are directly comparable across runs. All outputs are isolated under `outputs/run3/`. *(Commands below assume your virtual environment is activated.)*
 
-Writes isolated outputs to `outputs/run2_repro/` using the frozen `v1` municipality classification (`configs/spatial_classification_v1.yaml`) and verifies checksum-identified Stage 1 → Verifier handoffs:
-
-```powershell
-# Pipeline 1: preflight + bind Stage 1 + TF-IDF/BGE baseline spatial LQ + audit samples
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_main --config configs/run2_repro.yaml
-
-# Select, resume, or skip stages (preflight checks still run for prerequisite validation)
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_main --config configs/run2_repro.yaml --only spatial_bge
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_main --config configs/run2_repro.yaml --from bge_score --skip audit_bge
-
-# Pipeline 2: checksum-bound LLM-verified spatial LQ (separated from spatial_bge/)
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_verifier --config configs/run2_repro.yaml --verifier gemini_historical
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_verifier --config configs/run2_repro.yaml --verifier gemma4_historical
-
-# Run smoke tests (SHA-256 handoff, tampered-checksum fail-fast, 98/98 GF12 coverage)
-.\semp1.1_venv\Scripts\python.exe -m pipeline.smoke_test
-```
-
-### 2. Run a New Seed Dataset (Run 3)
-
-Uses the **existing** crawler, NLP processor (`process_run2`), and Run 2 classifier (`bge_m3__logreg_v3.joblib`, SHA-256 pinned, `retrain: false`):
+### Step 1: Configure Run 3 and Dry-Run Preflight
 
 ```powershell
 copy configs\run3_template.yaml configs\run3.yaml
-# Change inputs.seed_csv; generated intermediate and final paths stay under outputs/run3/
+# Edit configs\run3.yaml and set inputs.seed_csv to your seed CSV path
 
-# Dry run (validates seed CSV & fixed model SHA-256 without crawling)
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_from_seed --config configs/run3.yaml --dry-run
-
-# Full Stage 1: crawl -> NLP -> fixed BGE-M3 scoring -> spatial_bge + audit export
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_from_seed --config configs/run3.yaml
-
-# Stage selectors are available on run_from_seed (crawl, nlp, tfidf_score, bge_score, main)
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_from_seed --config configs/run3.yaml --from nlp
-
-# Stage 2: live LLM verification (supports --dry-run and --max-firms guardrails; resumable)
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_verifier --config configs/run3.yaml --verifier gemini_live --dry-run
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_verifier --config configs/run3.yaml --verifier gemini_live
-
-# Compare two runs side-by-side
-.\semp1.1_venv\Scripts\python.exe -m pipeline.compare_runs --run-a outputs/run2_repro --run-b outputs/run3
-
-# Recompute Run 2 company-level held-out evaluation from cached predictions
-.\semp1.1_venv\Scripts\python.exe -m ai_modeling.evaluate_company_run2
-
-# Recompute Global Moran's I and LISA from cached Run 2 spatial outputs
-.\semp1.1_venv\Scripts\python.exe -m ai_spatial.spatial_autocorrelation
+# Validate seed CSV format, external spatial files, and model SHA-256 without crawling
+python -m pipeline.run_from_seed --config configs/run3.yaml --dry-run
 ```
 
-### 3. Score Manual Audits
-
-After filling in `manual_label` (`0` or `1`) in any exported audit CSV:
+### Step 2: Run Stage 1 End-to-End (Crawl → NLP → ML Scoring → Spatial LQ)
 
 ```powershell
-.\semp1.1_venv\Scripts\python.exe -m pipeline.score_audit `
-  --audit-dir outputs/run2_repro/verifiers/gemini_historical/audit `
+# Full Stage 1: crawl -> nlp -> tfidf_score -> bge_score -> spatial_bge + spatial_tfidf + audit export
+python -m pipeline.run_from_seed --config configs/run3.yaml
+
+# Resume from a specific stage if interrupted (stages: crawl, nlp, tfidf_score, bge_score, main)
+python -m pipeline.run_from_seed --config configs/run3.yaml --from nlp
+```
+
+### Step 3: Run Stage 2 Live LLM Verification (Optional)
+
+Stage 2 verifies Stage 1's SHA-256 checksums before running and writes resumable checkpoints under `outputs/run3/verifiers/<verifier_id>/`.
+
+```powershell
+# Preview firm/paragraph counts without calling an LLM
+python -m pipeline.run_verifier --config configs/run3.yaml --verifier gemini_live --dry-run
+
+# Run live verification with Gemini (use --max-firms N for a small test batch)
+python -m pipeline.run_verifier --config configs/run3.yaml --verifier gemini_live
+
+# Or run locally with Ollama Gemma 4 (zero API cost)
+python -m pipeline.run_verifier --config configs/run3.yaml --verifier gemma4_live
+```
+
+### Step 4: Run Spatial Autocorrelation
+
+Computes Global Moran's I and LISA to  `outputs/run3/spatial_autocorrelation/`:
+
+```powershell
+python -m pipeline.run_spatial_autocorrelation --config configs/run3.yaml
+```
+
+### Step 5: Generate Executed Notebooks for Run 3
+
+Copies the 6 source notebooks from `notebooks/` into `outputs/run3/notebooks/` and executes them against `PIPELINE_RUN_DIR=outputs/run3` without overwriting the source notebooks:
+
+```powershell
+python -m pipeline.run_notebooks --config configs/run3.yaml
+```
+
+Included notebooks (`notebooks/`):
+- `run2_corpus_nlp_audit.ipynb` — scraping yield, language split
+- `run2_representation_comparison.ipynb` — TF-IDF vs. BGE-M3 sparsity, embeddings, PCA
+- `run2_modeling_and_llm_eval.ipynb` — benchmark evaluation, PR curves, confusion matrices
+- `run2_llm_verification_audit.ipynb` — Gemini vs. Gemma 4 verification funnel & disagreements
+- `run2_spatial_lq_statbank.ipynb` — municipality coverage, GF12 LQ rankings, choropleths, Lorenz curve
+- `run2_spatial_autocorrelation.ipynb` — Global Moran's I, LISA, Getis-Ord $G_i^*$, GLM residual tests, correlogram
+
+*(Pass `--notebook notebooks/run2_spatial_lq_statbank.ipynb` to run a single notebook.)*
+
+### Step 6: Score Manual Audits & Compare Against Run 2
+
+```powershell
+# Score manual audit CSVs after filling in manual_label (0 or 1)
+python -m pipeline.score_audit `
+  --audit-dir outputs/run3/verifiers/gemini_live/audit `
   --pred-col llm_verified_ai_ge1
+
+# Side-by-side spatial LQ & autocorrelation comparison vs. Run 2
+python -m pipeline.compare_runs --run-a outputs/run2_repro --run-b outputs/run3
 ```
-
-The pipeline exports:
-
-- BGE baseline samples: `audit/bge_flagged_sample.csv` and `audit/bge_negative_sample.csv`
-- Per-verifier samples: `confirmed_sample.csv`, `rejected_sample.csv`, and `borderline_sample.csv`
-- Cross-model disagreements: `audit/model_comparison_sample.csv`
-
-Scoring writes `audit_metrics.json` beside the selected audit CSVs.
-
-### 4. View or Re-Run Notebooks
-
-Source Run 2 notebooks live in `notebooks/`:
-
-- `notebooks/run2_corpus_nlp_audit.ipynb` — scraping yield, language split, DB07 sectors, v3 split
-- `notebooks/run2_representation_comparison.ipynb` — side-by-side TF-IDF/BGE-M3 construction, sparsity, embeddings, PCA, and interpretation
-- `notebooks/run2_modeling_and_llm_eval.ipynb` — 272-row benchmark, PR curves, confusion matrices
-- `notebooks/run2_llm_verification_audit.ipynb` — Gemini vs. Gemma 4 funnel, rule counts, disagreements
-- `notebooks/run2_spatial_lq_statbank.ipynb` — sample coverage, municipality representation, BGE/Gemini/Gemma LQ sensitivity, low-count warnings, rankings, choropleths, and concentration/Lorenz diagnostics
-- `notebooks/run2_spatial_autocorrelation.ipynb` — Global Moran's I, LISA, Getis-Ord $G_i^*$, quasi-binomial GLM residual tests, and distance-ring correlogram
-
-To execute isolated copies into `outputs/<run_id>/notebooks/` without overwriting originals:
-
-```powershell
-.\semp1.1_venv\Scripts\python.exe -m pipeline.run_notebooks --config configs/run2_repro.yaml
-```
-
-You may pass `--notebook` multiple times to execute selected notebooks. Executed copies inherit `PIPELINE_RUN_DIR`, so figures and tables read from the selected run instead of mutating historical Run 2 artefacts.
-
 
 ## Project Structure
 
